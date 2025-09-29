@@ -8,6 +8,7 @@ A Trello-like CRM Kanban board with Google authentication, built with Next.js, T
 
 First, run the development server:
 ```bash
+npm i (install pkgs)
 npm run dev
 
 ## Features Completed
