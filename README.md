@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+
+# CRM Kanban Board
+
+A Trello-like CRM Kanban board with Google authentication, built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Getting Started
 
 First, run the development server:
-
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features Completed
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+###  1: Authentication & Project Management ✅
+- Google OAuth authentication using NextAuth.js
+- Route protection for authenticated users only
+- Project CRUD operations (Create, Read, Update, Delete)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+###  2: Kanban Board with Columns & Cards ✅
+- Column CRUD operations
+- Card CRUD operations with priority levels
+- Card modal with details and history tabs
 
-## Learn More
+###  3: Advanced Features ✅
+- **Enhanced Drag & Drop** using @dnd-kit for smooth reordering
+- **Complete Card History** tracking all movements with timestamps
+- **Team Member Assignment** with static team list (6 members)
+- **Advanced Filtering** by priority, assignee, and search
+- **Multiple Sorting Options** by priority, date, and title
+- **Undo Functionality** for deletions and moves with toast notifications
+- **Responsive Design** optimized for mobile and desktop
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## New Advanced Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Drag & Drop
+- Smooth card reordering within columns
+- Moving cards between columns
+- Touch device support
 
-## Deploy on Vercel
+### Team Collaboration
+- Assign cards to team members
+- Filter by assignee
+- Team member avatars and roles
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Filtering & Sorting
+- **Search**: Real-time card title/description search
+- **Priority Filter**: Filter by High/Medium/Low priority
+- **Assignee Filter**: Filter by assigned team member
+- **Sort Options**: Newest/Oldest, Priority, Title A-Z/Z-A
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Card History
+- Complete audit trail of card movements
+- Timestamps and user information
+- From/To column tracking
+- Accessible via card modal history tab
+
+### Undo Functionality
+- Undo card deletions within 5 seconds
+- Undo column deletions (including contained cards)
+- Undo card movements
+- Toast notifications with undo buttons
+
+
+## LocalStorage Keys
+
+- `crm-kanban-projects`: Stores all projects data
+- `crm-kanban-columns`: Stores all columns data  
+- `crm-kanban-cards`: Stores all cards data
+- `crm-kanban-card-history`: Stores card movement history
+- `crm-kanban-undo-actions`: Stores undo actions (expire after 30 seconds)
+
+# Google OAuth Credentials
+GOOGLE_CLIENT_ID=ADD
+GOOGLE_CLIENT_SECRET=ADD
+NEXTAUTH_SECRET=ASKHDAHSDAHSDqweqweqweqweqwewqweqwqweqw
+NEXTAUTH_URL=http://localhost:3000
+
+# Resetting Demo Data
+To clear all data, open browser developer tools and run:
+localStorage.clear()
+
